@@ -206,33 +206,31 @@
 
         {
             cell = PSGroupCell;
-            label = "🐦 Twitter";
-            footerText = "You'll probably regret following me, but it's there if you really want to.";
-        },
-        {
-            cell = PSButtonCell;
-            action = "openURL:";
-            label = "@_Ninji";
-            url = "https://x.com/_Ninji";
-        },
-
-
-        {
-            cell = PSGroupCell;
-            label = "💻 Source Code";
+            label = "ℹ️ About";
             footerText = "© 2026 Qn (Đạt Nguyễn)";
         },
         {
+            cell = PSTitleValueCell;
+            label = "Version";
+            get = "tweakVersion:";
+        },
+        {
             cell = PSButtonCell;
             action = "openURL:";
-            label = "GitHub: qnblackcat/FlicksForAll";
+            label = "Source Code";
             url = "https://github.com/qnblackcat/FlicksForAll";
         },
         {
             cell = PSButtonCell;
             action = "openURL:";
-            label = "GitHub: Treeki/FlicksForAll";
-            url = "https://github.com/Treeki/FlicksForAll";
+            label = "Twitter (Ninji)";
+            url = "https://x.com/_Ninji";
+        },
+        {
+            cell = PSButtonCell;
+            action = "openURL:";
+            label = "Twitter (Đạt Nguyễn)";
+            url = "https://x.com/t70438299";
         }
     );
     title = FlicksForAll;

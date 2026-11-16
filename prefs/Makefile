@@ -2,7 +2,6 @@ TARGET=iphone:clang:16.5:15.0
 
 include $(THEOS)/makefiles/common.mk
 
-
 BUNDLE_NAME = FlickPlusPrefs
 ARCHS = arm64 arm64e
 
@@ -10,7 +9,7 @@ FlickPlusPrefs_FILES = NFPRootListController.m NFPKeyboardController.m NFPKeypla
 FlickPlusPrefs_INSTALL_PATH = /Library/PreferenceBundles
 FlickPlusPrefs_FRAMEWORKS = UIKit UniformTypeIdentifiers
 FlickPlusPrefs_PRIVATE_FRAMEWORKS = Preferences
-FlickPlusPrefs_CFLAGS = -fobjc-arc -Wno-c++11-extensions -Wno-unguarded-availability-new -Wno-deprecated-declarations
+FlickPlusPrefs_CFLAGS = -fobjc-arc -Wno-c++11-extensions -Wno-unguarded-availability-new -Wno-deprecated-declarations -DFFA_VERSION=\"$(shell sed -n 's/^Version: *//p' ../control)\"
 
 include $(THEOS_MAKE_PATH)/bundle.mk
 

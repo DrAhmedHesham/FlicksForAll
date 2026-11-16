@@ -150,6 +150,10 @@
 }
 
 
+- (NSString *)tweakVersion:(PSSpecifier *)specifier {
+	return @FFA_VERSION;
+}
+
 - (void)openURL:(PSSpecifier *)specifier {
 	NSURL *url = [NSURL URLWithString:specifier.properties[@"url"]];
 	[[UIApplication sharedApplication] openURL:url];
