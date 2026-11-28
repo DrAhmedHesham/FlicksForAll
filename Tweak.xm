@@ -291,6 +291,18 @@ static NSString *currencyFix(NSString *str) {
 	return str;
 }
 
+static BOOL isArabicLetterKey(UIKBTree *key) {
+	NSString *label = key.displayString;
+	if (!label.length)
+		label = key.representedString;
+	for (NSUInteger i = 0; i < label.length; ++i) {
+		unichar character = [label characterAtIndex:i];
+		if ([[NSCharacterSet letterCharacterSet] characterIsMember:character])
+			return character >= 0x0600 && character <= 0x06ff;
+	}
+	return NO;
+}
+
 %hook UIKBTree
 - (void)setSelectedVariantIndex:(long long)index {
 	if (doingDragOnKey && self.selectedVariantIndex != index) {
@@ -502,6 +514,15 @@ static NSString *currencyFix(NSString *str) {
 
 // recolour the symbols
 %hook UIKBRenderFactoryiPhone
+- (void)_customizeSymbolStyle:(UIKBTextStyle *)style forKey:(UIKBTree *)key contents:(id)contents {
+	%orig;
+	if (key.displayTypeHint != 10 && (key.displayType == 0 || key.displayType == 8) && isArabicLetterKey(key)) {
+		CGPoint offset = style.textOffset;
+		offset.y += (CGRectGetHeight(key.frame) > 0 ? CGRectGetHeight(key.frame) : 44.0) * 0.15;
+		style.textOffset = offset;
+	}
+}
+
 - (UIKBRenderTraits *)_traitsForKey:(UIKBTree *)key onKeyplane:(UIKBTree *)plane {
 	UIKBRenderTraits *traits = %orig;
 
